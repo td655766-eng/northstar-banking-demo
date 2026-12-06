@@ -1,5 +1,15 @@
     (function () {
         const bankName = "Northstar";
+      const accountHolderName = "Jordan Davis";
+      const checkingAccountLastFour = "4829";
+      const cardSettings = {
+        name: "Everyday debit",
+        network: "Visa",
+        lastFour: "4829",
+        expiry: "09/28",
+        monthlyLimit: 3200,
+        spentThisMonth: 1728.40
+      };
       const startingBalance = 24680.50;
       const initialTransactions = [
         { name: "Whole Foods Market", detail: "Today · Groceries", amount: -86.42, icon: "bag" },
@@ -28,9 +38,46 @@
       const transactionList = document.getElementById("transactionList");
       const dialog = document.getElementById("transferDialog");
       const pageTitle = document.body.dataset.title;
+      const accountHolderParts = accountHolderName.trim().split(/\s+/).filter(Boolean);
 
       document.querySelectorAll("[data-bank-name]").forEach(element => {
         element.textContent = bankName.toLowerCase();
+      });
+      document.querySelectorAll("[data-bank-name-capitalized]").forEach(element => {
+        element.textContent = bankName;
+      });
+      document.querySelectorAll("[data-account-holder]").forEach(element => {
+        element.textContent = accountHolderName;
+      });
+      document.querySelectorAll("[data-account-first-name]").forEach(element => {
+        element.textContent = accountHolderParts[0] || accountHolderName;
+      });
+      document.querySelectorAll("[data-account-initials]").forEach(element => {
+        element.textContent = accountHolderParts.map(part => part.charAt(0)).join("").toUpperCase();
+      });
+      document.querySelectorAll("[data-checking-account-last-four]").forEach(element => {
+        element.textContent = checkingAccountLastFour;
+      });
+      document.querySelectorAll("[data-card-name]").forEach(element => {
+        element.textContent = cardSettings.name;
+      });
+      document.querySelectorAll("[data-card-network]").forEach(element => {
+        element.textContent = cardSettings.network;
+      });
+      document.querySelectorAll("[data-card-last-four]").forEach(element => {
+        element.textContent = cardSettings.lastFour;
+      });
+      document.querySelectorAll("[data-card-expiry]").forEach(element => {
+        element.textContent = cardSettings.expiry;
+      });
+      document.querySelectorAll("[data-card-monthly-limit]").forEach(element => {
+        element.textContent = money(cardSettings.monthlyLimit).replace(/\.00$/, "");
+      });
+      document.querySelectorAll("[data-card-monthly-spent]").forEach(element => {
+        element.textContent = money(cardSettings.spentThisMonth);
+      });
+      document.querySelectorAll("[data-card-monthly-remaining]").forEach(element => {
+        element.textContent = money(cardSettings.monthlyLimit - cardSettings.spentThisMonth);
       });
       if (pageTitle) document.title = bankName + " — " + pageTitle;
 
@@ -123,7 +170,8 @@
         const csv = rows.map(row => row.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(",")).join("\r\n");
         const link = document.createElement("a");
         link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-        link.download = "northstar-statement.csv";
+        const fileName = bankName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-");
+        link.download = fileName + "-statement.csv";
         link.click();
         URL.revokeObjectURL(link.href);
         showToast("Your sample statement has been downloaded.");
@@ -134,7 +182,7 @@
         renderTransactions(searchInput ? searchInput.value : "");
       });
       bind("notificationButton", "click", () => showToast("You’re all caught up—no new notifications."));
-      bind("supportButton", "click", () => showToast("Demo support: hello@northstar.example"));
+      bind("supportButton", "click", () => showToast("Demo support: " + bankName.toLowerCase().replace(/\s+/g, "") + "@example.test"));
       bind("cardAction", "click", () => showToast("Card controls are not connected in this demo."));
       bind("spendingInfo", "click", () => showToast("Spending categories are sample data for this month."));
       bind("allTransactions", "click", () => { window.location.href = "activity.html"; });

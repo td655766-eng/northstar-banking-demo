@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f5">
-  <title>Northstar — Insights</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <title>Insights</title>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body data-page="insights" data-title="Insights">
   <div class="app">
@@ -21,7 +21,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card"><strong>Need a hand?</strong><p>Our support team is here whenever you need us.</p><button id="supportButton">Visit help center <span aria-hidden="true">→</span></button></div>
-        <div class="profile"><div class="avatar" aria-hidden="true">JD</div><div class="profile-info"><strong>Jordan Davis</strong><span>Personal account</span></div></div>
+        <div class="profile"><div class="avatar" data-account-initials aria-hidden="true">JD</div><div class="profile-info"><strong data-account-holder>Jordan Davis</strong><span>Personal account</span></div></div>
       </div>
     </aside>
     <main class="main">
@@ -63,7 +63,7 @@
             <div class="spend-row"><i class="spend-dot"></i><span class="spend-name">Other</span><span class="spend-amount">$349.00</span><span class="spend-pct">16%</span></div>
           </article>
         </section>
-        <p class="demo-note">Northstar is a fictional banking demo. Insights are illustrative sample data, not financial advice.</p>
+        <p class="demo-note"><span data-bank-name-capitalized>Northstar</span> is a fictional banking demo. Insights are illustrative sample data, not financial advice.</p>
       </div>
     </main>
   </div>
@@ -74,6 +74,6 @@
     <button class="nav-link" data-target="cards">Cards</button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>

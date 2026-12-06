@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f5">
-  <title>Northstar — Accounts</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <title>Accounts</title>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body data-page="accounts" data-title="Accounts">
   <div class="app">
@@ -21,7 +21,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card"><strong>Need a hand?</strong><p>Our support team is here whenever you need us.</p><button id="supportButton">Visit help center <span aria-hidden="true">→</span></button></div>
-        <div class="profile"><div class="avatar" aria-hidden="true">JD</div><div class="profile-info"><strong>Jordan Davis</strong><span>Personal account</span></div></div>
+        <div class="profile"><div class="avatar" data-account-initials aria-hidden="true">JD</div><div class="profile-info"><strong data-account-holder>Jordan Davis</strong><span>Personal account</span></div></div>
       </div>
     </aside>
     <main class="main">
@@ -43,7 +43,7 @@
             <div class="account-balance">$24,680.50</div>
             <p class="account-description">Available balance · Sample data</p>
             <div class="account-details">
-              <div><span>Account number</span><strong>•••• 4829</strong></div>
+              <div><span>Account number</span><strong>•••• <span data-checking-account-last-four>4829</span></strong></div>
               <div><span>Account status</span><strong>Open</strong></div>
             </div>
             <a class="button-secondary" href="activity.html">View account activity →</a>
@@ -62,7 +62,7 @@
         <article class="card panel page-section">
           <div class="panel-heading"><div><h2 class="panel-title">Need to move money?</h2><p class="panel-subtitle">Transfers are simulated and do not move real funds.</p></div><a class="button-primary" href="index.html">Go to overview</a></div>
         </article>
-        <p class="demo-note">Northstar is a fictional banking demo. All balances and account details are sample data.</p>
+        <p class="demo-note"><span data-bank-name-capitalized>Northstar</span> is a fictional banking demo. All balances and account details are sample data.</p>
       </div>
     </main>
   </div>
@@ -73,6 +73,6 @@
     <button class="nav-link" data-target="cards">Cards</button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>

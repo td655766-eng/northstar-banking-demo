@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f5">
-  <title>Northstar — Personal banking</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <title>Personal banking</title>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body data-page="overview" data-title="Overview">
   <div class="app">
@@ -21,7 +21,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card"><strong>Need a hand?</strong><p>Our support team is here whenever you need us.</p><button id="supportButton">Visit help center <span aria-hidden="true">→</span></button></div>
-        <div class="profile"><div class="avatar" aria-hidden="true">JD</div><div class="profile-info"><strong>Jordan Davis</strong><span>Personal account</span></div><button class="more-button" aria-label="More profile options">···</button></div>
+        <div class="profile"><div class="avatar" data-account-initials aria-hidden="true">JD</div><div class="profile-info"><strong data-account-holder>Jordan Davis</strong><span>Personal account</span></div><button class="more-button" aria-label="More profile options">···</button></div>
       </div>
     </aside>
     <main class="main">
@@ -35,7 +35,7 @@
       </header>
       <div class="content" id="overview">
         <section class="page-heading">
-          <div><p class="eyebrow">Saturday, December 5, 2026</p><h1>Good morning, Jordan <span aria-hidden="true">✦</span></h1><p class="date-label">Here’s what’s happening with your money today.</p></div>
+          <div><p class="eyebrow">Saturday, December 5, 2026</p><h1>Good morning, <span data-account-first-name>Jordan</span> <span aria-hidden="true">✦</span></h1><p class="date-label">Here’s what’s happening with your money today.</p></div>
           <button class="button-secondary" id="statementButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"/></svg>Statement</button>
         </section>
         <section class="dashboard-grid" aria-label="Account overview">
@@ -43,7 +43,7 @@
             <div class="balance-top"><div class="balance-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18"/></svg>Everyday checking <span aria-hidden="true">·</span> USD</div><button class="icon-button" id="visibilityButton" aria-label="Hide balance"><svg id="visibilityIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             <div class="balance-amount" id="balanceAmount">$24,680.50</div>
             <div class="balance-caption"><span class="up">↑ 4.8%</span> <span>vs. last month</span></div>
-            <div class="balance-bottom"><div class="account-ref">Account <strong>•••• 4829</strong></div><div class="balance-actions"><button class="light" data-open-transfer>Transfer</button><button id="depositButton">Add money</button></div></div>
+            <div class="balance-bottom"><div class="account-ref">Account <strong>•••• <span data-checking-account-last-four>4829</span></strong></div><div class="balance-actions"><button class="light" data-open-transfer>Transfer</button><button id="depositButton">Add money</button></div></div>
           </article>
           <div class="side-stack">
             <article class="card mini-card"><div class="mini-top"><span class="mini-label">Total savings</span><span class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 9 11l4 4 8-9"/><path d="M15 6h6v6"/></svg></span></div><div><div class="mini-value">$12,450.00</div><div class="mini-note">Rainy Day · 3.25% APY</div></div></article>
@@ -70,14 +70,14 @@
             <article class="card panel card-panel" id="cards">
               <div class="panel-heading"><div><h2 class="panel-title">Your debit card</h2><p class="panel-subtitle">Quick status</p></div><a class="text-link" href="cards.html">Manage <span aria-hidden="true">→</span></a></div>
               <div class="overview-card-summary">
-                <span class="overview-card-mark" aria-hidden="true">VISA</span>
-                <div class="overview-card-details"><strong>Everyday debit</strong><span>Ending in 4829</span></div>
+                <span class="overview-card-mark" data-card-network aria-hidden="true">Visa</span>
+                <div class="overview-card-details"><strong data-card-name>Everyday debit</strong><span>Ending in <span data-card-last-four>4829</span></span></div>
                 <span class="card-status">Active</span>
               </div>
             </article>
           </div>
         </section>
-        <p class="demo-note">Northstar is a fictional banking demo. All balances, transactions, and account details shown are sample data and do not represent real financial accounts.</p>
+        <p class="demo-note"><span data-bank-name-capitalized>Northstar</span> is a fictional banking demo. All balances, transactions, and account details shown are sample data and do not represent real financial accounts.</p>
       </div>
     </main>
   </div>
@@ -101,6 +101,6 @@
     <div class="modal modal-success" id="transferSuccess" hidden><div class="success-mark">✓</div><h2>Transfer complete</h2><p id="successMessage">Your transfer was recorded.</p><button class="button-primary" id="doneButton">Done</button></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>

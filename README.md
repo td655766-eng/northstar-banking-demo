@@ -19,6 +19,6 @@ The pages share `style.css` for appearance and `script.js` for interactions.
 3. Make your changes, then select **Commit changes** to save them to the `main` branch.
 4. GitHub Pages republishes the site after the commit. The live site is at <https://td655766-eng.github.io/northstar-banking-demo/>.
 
-To change the bank name throughout the pages, edit the `bankName` value near the top of `script.js`. To update layout or colors, edit `style.css`. Page text and sample account values are in the corresponding `.html` file. The sample transactions are in `initialTransactions` in `script.js`.
+To change the bank, account-holder, checking-account, or card details, edit the settings near the top of `script.js`. The sample transaction history is in `initialTransactions` in the same file. Positive transaction amounts are money in; negative amounts are money out. These settings only change sample display data; they do not connect to a financial institution. To update layout or colors, edit `style.css`.
 
 For changes on your computer, edit the files in VS Code, save them, then upload the changed files to this repository and commit them.

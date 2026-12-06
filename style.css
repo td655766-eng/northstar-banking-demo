@@ -177,11 +177,11 @@
     .card-number { margin-top:24px; letter-spacing:2px; font-size:12px; position:relative; z-index:1; }
     .card-foot { display:flex; justify-content:space-between; margin-top:12px; color:#d5dfd8; text-transform:uppercase; font-size:7px; letter-spacing:.6px; position:relative; z-index:1; }
     .card-foot strong { display:block; font-size:8px; color:white; margin-top:4px; font-weight:550; }
-    .card-brand { font-size:11px; font-weight:750; font-style:italic; letter-spacing:-.7px; }
+    .card-brand { font-size:11px; font-weight:750; font-style:italic; letter-spacing:-.7px; text-transform:uppercase; }
     .card-limit { margin-top:13px; display:flex; justify-content:space-between; align-items:center; color:#87928b; font-size:9px; }
     .card-limit strong { color:#415349; font-size:10px; }
     .overview-card-summary { display: flex; align-items: center; gap: 11px; margin-top: 19px; }
-    .overview-card-mark { width: 43px; height: 32px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 6px; color: white; background: linear-gradient(125deg,#183c30,#285b43); font-size: 8px; font-weight: 750; font-style: italic; }
+    .overview-card-mark { width: 43px; height: 32px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 6px; color: white; background: linear-gradient(125deg,#183c30,#285b43); font-size: 8px; font-weight: 750; font-style: italic; text-transform: uppercase; }
     .overview-card-details { min-width: 0; flex: 1; }
     .overview-card-details strong, .overview-card-details span { display: block; }
     .overview-card-details strong { color: #34443a; font-size: 10px; font-weight: 650; }
