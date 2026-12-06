@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Northstar — Accounts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="accounts" data-title="Accounts">
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 17.5 10 5l3 7 2-4 5 9.5H4Z"/><path d="M7 17.5h10"/></svg></span><span data-bank-name>northstar</span></div>
+      <p class="nav-label">MENU</p>
+      <nav class="nav-group">
+        <button class="nav-link" data-target="overview">Overview</button>
+        <button class="nav-link active" data-target="accounts" aria-current="page">My accounts</button>
+        <button class="nav-link" data-target="cards">Cards<span class="nav-pill">1</span></button>
+        <button class="nav-link" data-target="transactions">Transactions</button>
+        <button class="nav-link" data-target="spending">Insights</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Need a hand?</strong><p>Our support team is here whenever you need us.</p><button id="supportButton">Visit help center <span aria-hidden="true">→</span></button></div>
+        <div class="profile"><div class="avatar" aria-hidden="true">JD</div><div class="profile-info"><strong>Jordan Davis</strong><span>Personal account</span></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 17.5 10 5l3 7 2-4 5 9.5H4Z"/><path d="M7 17.5h10"/></svg></span><span data-bank-name>northstar</span></div>
+        <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>Accounts</strong></div>
+        <div class="top-actions">
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="searchInput" type="search" placeholder="Search transactions" aria-label="Search transactions"></label>
+          <button class="icon-button" id="notificationButton" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg></button>
+        </div>
+      </header>
+      <div class="content">
+        <section class="page-heading">
+          <div><p class="eyebrow">Your money</p><h1>My accounts</h1><p class="date-label">A clear view of your sample account balances.</p></div>
+        </section>
+        <section class="account-grid" aria-label="Bank accounts">
+          <article class="card account-card">
+            <div class="panel-heading"><div><h2 class="panel-title">Everyday checking</h2><p class="panel-subtitle">Checking · USD</p></div><span class="mini-icon" aria-hidden="true">↗</span></div>
+            <div class="account-balance">$24,680.50</div>
+            <p class="account-description">Available balance · Sample data</p>
+            <div class="account-details">
+              <div><span>Account number</span><strong>•••• 4829</strong></div>
+              <div><span>Account status</span><strong>Open</strong></div>
+            </div>
+            <a class="button-secondary" href="activity.html">View account activity →</a>
+          </article>
+          <article class="card account-card">
+            <div class="panel-heading"><div><h2 class="panel-title">Rainy Day</h2><p class="panel-subtitle">Savings · USD</p></div><span class="mini-icon" aria-hidden="true">↗</span></div>
+            <div class="account-balance">$12,450.00</div>
+            <p class="account-description">Savings balance · 3.25% APY sample rate</p>
+            <div class="account-details">
+              <div><span>Account number</span><strong>•••• 1076</strong></div>
+              <div><span>Account status</span><strong>Open</strong></div>
+            </div>
+            <a class="button-secondary" href="activity.html">View account activity →</a>
+          </article>
+        </section>
+        <article class="card panel page-section">
+          <div class="panel-heading"><div><h2 class="panel-title">Need to move money?</h2><p class="panel-subtitle">Transfers are simulated and do not move real funds.</p></div><a class="button-primary" href="index.html">Go to overview</a></div>
+        </article>
+        <p class="demo-note">Northstar is a fictional banking demo. All balances and account details are sample data.</p>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="nav-link" data-target="overview">Home</button>
+    <button class="nav-link active" data-target="accounts" aria-current="page">Accounts</button>
+    <button class="nav-link" data-target="transactions">Activity</button>
+    <button class="nav-link" data-target="cards">Cards</button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>

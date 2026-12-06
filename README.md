@@ -1,0 +1,24 @@
+# Northstar banking demo
+
+A responsive, static banking dashboard demo. All balances, cards, and transactions are sample data; this project is not connected to a bank.
+
+## Pages
+
+- `index.html` — overview dashboard
+- `accounts.html` — checking and savings accounts
+- `activity.html` — searchable and filterable transaction list
+- `cards.html` — debit card preview and demo freeze control
+- `insights.html` — cash-flow chart and spending breakdown
+
+The pages share `style.css` for appearance and `script.js` for interactions.
+
+## Make changes on GitHub
+
+1. Open the [repository](https://github.com/td655766-eng/northstar-banking-demo) and select the file you want to change.
+2. Select the pencil icon or **Edit this file**.
+3. Make your changes, then select **Commit changes** to save them to the `main` branch.
+4. GitHub Pages republishes the site after the commit. The live site is at <https://td655766-eng.github.io/northstar-banking-demo/>.
+
+To change the bank name throughout the pages, edit the `bankName` value near the top of `script.js`. To update layout or colors, edit `style.css`. Page text and sample account values are in the corresponding `.html` file. The sample transactions are in `initialTransactions` in `script.js`.
+
+For changes on your computer, edit the files in VS Code, save them, then upload the changed files to this repository and commit them.

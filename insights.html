@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Northstar — Insights</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="insights" data-title="Insights">
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 17.5 10 5l3 7 2-4 5 9.5H4Z"/><path d="M7 17.5h10"/></svg></span><span data-bank-name>northstar</span></div>
+      <p class="nav-label">MENU</p>
+      <nav class="nav-group">
+        <button class="nav-link" data-target="overview">Overview</button>
+        <button class="nav-link" data-target="accounts">My accounts</button>
+        <button class="nav-link" data-target="cards">Cards<span class="nav-pill">1</span></button>
+        <button class="nav-link" data-target="transactions">Transactions</button>
+        <button class="nav-link active" data-target="spending" aria-current="page">Insights</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Need a hand?</strong><p>Our support team is here whenever you need us.</p><button id="supportButton">Visit help center <span aria-hidden="true">→</span></button></div>
+        <div class="profile"><div class="avatar" aria-hidden="true">JD</div><div class="profile-info"><strong>Jordan Davis</strong><span>Personal account</span></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 17.5 10 5l3 7 2-4 5 9.5H4Z"/><path d="M7 17.5h10"/></svg></span><span data-bank-name>northstar</span></div>
+        <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>Insights</strong></div>
+        <div class="top-actions">
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="searchInput" type="search" placeholder="Search transactions" aria-label="Search transactions"></label>
+          <button class="icon-button" id="notificationButton" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg></button>
+        </div>
+      </header>
+      <div class="content">
+        <section class="page-heading">
+          <div><p class="eyebrow">Your money, at a glance</p><h1>Insights</h1><p class="date-label">Understand your sample income and spending trends.</p></div>
+        </section>
+        <section class="insight-grid">
+          <article class="card panel">
+            <div class="panel-heading"><div><h2 class="panel-title">Cash flow</h2><p class="panel-subtitle">Income and expenses over the past six months</p></div><select class="period-select" aria-label="Cash flow period" id="periodSelect"><option value="6">Last 6 months</option><option value="3">Last 3 months</option><option value="12">Last 12 months</option></select></div>
+            <div class="chart-wrap" role="img" aria-label="Sample cash flow chart">
+              <svg viewBox="0 0 640 180" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6ba07b" stop-opacity=".2"/><stop offset="1" stop-color="#6ba07b" stop-opacity="0"/></linearGradient></defs>
+                <path class="chart-grid" d="M35 25H630M35 65H630M35 105H630M35 145H630"/>
+                <path class="chart-fill" d="M35 112 C78 108 90 81 135 88 S200 103 240 72 S310 81 345 54 S420 70 450 46 S525 62 560 34 S605 48 630 25 L630 145 L35 145Z"/>
+                <path class="chart-line" d="M35 112 C78 108 90 81 135 88 S200 103 240 72 S310 81 345 54 S420 70 450 46 S525 62 560 34 S605 48 630 25"/>
+                <path d="M35 132 C83 128 90 115 135 120 S198 129 240 111 S302 119 345 101 S415 115 450 94 S520 109 560 85 S606 97 630 80" fill="none" stroke="#d7dfd8" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+                <circle class="chart-dot" cx="560" cy="34" r="4"/>
+              </svg><div class="chart-tooltip">Income<strong>$5,240.00</strong></div>
+            </div>
+            <div class="chart-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+            <div class="chart-legend"><span class="legend-item"><i class="legend-dot"></i>Income</span><span class="legend-item"><i class="legend-dot gray"></i>Expenses</span></div>
+          </article>
+          <article class="card panel spending-panel">
+            <div class="panel-heading"><div><h2 class="panel-title">Spending breakdown</h2><p class="panel-subtitle">December sample data</p></div></div>
+            <div class="spending-total">$2,184.32</div><div class="spending-sub">Total spent this month</div>
+            <div class="spending-bar" aria-hidden="true"><span style="width:39%;background:#477d5b"></span><span style="width:26%;background:#adc78b"></span><span style="width:19%;background:#d8b27d"></span><span style="width:16%;background:#c4cfca"></span></div>
+            <div class="spend-row"><i class="spend-dot"></i><span class="spend-name">Housing & bills</span><span class="spend-amount">$852.00</span><span class="spend-pct">39%</span></div>
+            <div class="spend-row"><i class="spend-dot"></i><span class="spend-name">Food & dining</span><span class="spend-amount">$568.12</span><span class="spend-pct">26%</span></div>
+            <div class="spend-row"><i class="spend-dot"></i><span class="spend-name">Transport</span><span class="spend-amount">$415.20</span><span class="spend-pct">19%</span></div>
+            <div class="spend-row"><i class="spend-dot"></i><span class="spend-name">Other</span><span class="spend-amount">$349.00</span><span class="spend-pct">16%</span></div>
+          </article>
+        </section>
+        <p class="demo-note">Northstar is a fictional banking demo. Insights are illustrative sample data, not financial advice.</p>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="nav-link" data-target="overview">Home</button>
+    <button class="nav-link" data-target="accounts">Accounts</button>
+    <button class="nav-link" data-target="transactions">Activity</button>
+    <button class="nav-link" data-target="cards">Cards</button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>

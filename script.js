@@ -1,4 +1,5 @@
     (function () {
+        const bankName = "Northstar";
       const startingBalance = 24680.50;
       const initialTransactions = [
         { name: "Whole Foods Market", detail: "Today · Groceries", amount: -86.42, icon: "bag" },
@@ -26,9 +27,16 @@
       const availableBalance = document.getElementById("availableBalance");
       const transactionList = document.getElementById("transactionList");
       const dialog = document.getElementById("transferDialog");
+      const pageTitle = document.body.dataset.title;
+
+      document.querySelectorAll("[data-bank-name]").forEach(element => {
+        element.textContent = bankName.toLowerCase();
+      });
+      if (pageTitle) document.title = bankName + " — " + pageTitle;
 
       function showToast(message) {
         const toast = document.getElementById("toast");
+        if (!toast) return;
         toast.textContent = message;
         toast.classList.add("show");
         window.clearTimeout(toastTimer);
@@ -36,13 +44,21 @@
       }
 
       function renderTransactions(query) {
+        if (!transactionList) return;
         const term = (query || "").trim().toLowerCase();
-        const shown = transactions.filter(tx => !term || (tx.name + " " + tx.detail).toLowerCase().includes(term));
+        const filter = document.getElementById("transactionFilter");
+        const filterValue = filter ? filter.value : "all";
+        const shown = transactions.filter(tx => {
+          const matchesQuery = !term || (tx.name + " " + tx.detail).toLowerCase().includes(term);
+          const matchesFilter = filterValue === "all" || (filterValue === "incoming" ? tx.amount > 0 : tx.amount < 0);
+          return matchesQuery && matchesFilter;
+        });
         if (!shown.length) {
           transactionList.innerHTML = '<div class="empty-state">No transactions match your search.</div>';
           return;
         }
-        transactionList.innerHTML = shown.slice(0, 8).map(tx => {
+        const visibleTransactions = document.body.dataset.page === "activity" ? shown : shown.slice(0, 6);
+        transactionList.innerHTML = visibleTransactions.map(tx => {
           const amount = (tx.amount < 0 ? "−" : "+") + money(Math.abs(tx.amount));
           return '<div class="transaction"><span class="tx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">' + (iconPaths[tx.icon] || iconPaths.transfer) + '</svg></span><span class="tx-info"><strong>' + escapeHtml(tx.name) + '</strong><span>' + escapeHtml(tx.detail) + '</span></span><span class="tx-amount ' + (tx.amount > 0 ? "income" : "") + '">' + amount + '<span>' + (tx.amount > 0 ? "Received" : "Completed") + '</span></span></div>';
         }).join("");
@@ -53,13 +69,16 @@
       }
 
       function updateBalance() {
+        if (!balanceElement) return;
         const formatted = money(balance);
         balanceElement.textContent = hiddenBalance ? "••••••••" : formatted;
-        availableBalance.textContent = formatted;
-        document.getElementById("visibilityButton").setAttribute("aria-label", hiddenBalance ? "Show balance" : "Hide balance");
+        if (availableBalance) availableBalance.textContent = formatted;
+        const visibilityButton = document.getElementById("visibilityButton");
+        if (visibilityButton) visibilityButton.setAttribute("aria-label", hiddenBalance ? "Show balance" : "Hide balance");
       }
 
       function openTransfer() {
+        if (!dialog) return;
         document.getElementById("transferFormView").hidden = false;
         document.getElementById("transferSuccess").hidden = true;
         document.getElementById("formError").textContent = "";
@@ -69,15 +88,20 @@
         window.setTimeout(() => document.getElementById("recipient").focus(), 0);
       }
 
+      function bind(id, eventName, handler) {
+        const element = document.getElementById(id);
+        if (element) element.addEventListener(eventName, handler);
+      }
+
       document.querySelectorAll("[data-open-transfer]").forEach(button => button.addEventListener("click", openTransfer));
-      document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
-      document.getElementById("doneButton").addEventListener("click", () => dialog.close());
-      document.getElementById("depositButton").addEventListener("click", () => showToast("For this demo, deposits are not connected to a funding source."));
-      document.getElementById("visibilityButton").addEventListener("click", () => {
+      bind("closeDialog", "click", () => dialog.close());
+      bind("doneButton", "click", () => dialog.close());
+      bind("depositButton", "click", () => showToast("For this demo, deposits are not connected to a funding source."));
+      bind("visibilityButton", "click", () => {
         hiddenBalance = !hiddenBalance;
         updateBalance();
       });
-      document.getElementById("transferForm").addEventListener("submit", event => {
+      bind("transferForm", "submit", event => {
         event.preventDefault();
         const recipient = document.getElementById("recipient").value.trim();
         const amount = Number(document.getElementById("amount").value);
@@ -93,8 +117,8 @@
         document.getElementById("transferSuccess").hidden = false;
         document.getElementById("successMessage").textContent = money(amount) + " was sent to " + recipient + ". Your updated checking balance is " + money(balance) + ".";
       });
-      document.getElementById("searchInput").addEventListener("input", event => renderTransactions(event.target.value));
-      document.getElementById("statementButton").addEventListener("click", () => {
+      bind("searchInput", "input", event => renderTransactions(event.target.value));
+      bind("statementButton", "click", () => {
         const rows = [["Date", "Description", "Category", "Amount (USD)"]].concat(transactions.map(tx => ["2026-12-05", tx.name, tx.detail.split("·").pop().trim(), tx.amount.toFixed(2)]));
         const csv = rows.map(row => row.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(",")).join("\r\n");
         const link = document.createElement("a");
@@ -104,21 +128,45 @@
         URL.revokeObjectURL(link.href);
         showToast("Your sample statement has been downloaded.");
       });
-      document.getElementById("allTransactions").addEventListener("click", () => {
-        document.getElementById("searchInput").value = "";
-        renderTransactions("");
-        document.getElementById("transactions").scrollIntoView({ behavior: "smooth", block: "start" });
+      bind("periodSelect", "change", event => showToast("Showing sample cash flow for the last " + event.target.value + " months."));
+      bind("transactionFilter", "change", () => {
+        const searchInput = document.getElementById("searchInput");
+        renderTransactions(searchInput ? searchInput.value : "");
       });
-      document.getElementById("periodSelect").addEventListener("change", event => showToast("Showing sample cash flow for the last " + event.target.value + " months."));
-      document.getElementById("notificationButton").addEventListener("click", () => showToast("You’re all caught up—no new notifications."));
-      document.getElementById("supportButton").addEventListener("click", () => showToast("Demo support: hello@northstar.example"));
-      document.getElementById("cardAction").addEventListener("click", () => showToast("Card controls are not connected in this demo."));
-      document.getElementById("spendingInfo").addEventListener("click", () => showToast("Spending categories are sample data for this month."));
+      bind("notificationButton", "click", () => showToast("You’re all caught up—no new notifications."));
+      bind("supportButton", "click", () => showToast("Demo support: hello@northstar.example"));
+      bind("cardAction", "click", () => showToast("Card controls are not connected in this demo."));
+      bind("spendingInfo", "click", () => showToast("Spending categories are sample data for this month."));
+      bind("allTransactions", "click", () => { window.location.href = "activity.html"; });
+      bind("freezeCard", "click", event => {
+        const card = document.getElementById("managedCard");
+        const status = document.getElementById("cardStatus");
+        const frozen = event.currentTarget.dataset.frozen !== "true";
+        event.currentTarget.dataset.frozen = String(frozen);
+        event.currentTarget.textContent = frozen ? "Unfreeze card" : "Freeze card";
+        if (card) card.classList.toggle("frozen", frozen);
+        if (status) {
+          status.textContent = frozen ? "Frozen" : "Active";
+          status.classList.toggle("frozen", frozen);
+        }
+        showToast(frozen ? "Card frozen in this demo." : "Card unfrozen in this demo.");
+      });
       document.querySelectorAll(".nav-link[data-target]").forEach(button => button.addEventListener("click", () => {
-        const target = document.getElementById(button.dataset.target);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: button.dataset.target === "overview" ? "start" : "center" });
-        document.querySelectorAll(".nav-link[data-target]").forEach(link => link.classList.toggle("active", link.dataset.target === button.dataset.target));
+        const pages = { overview: "index.html", accounts: "accounts.html", cards: "cards.html", transactions: "activity.html", spending: "insights.html" };
+        const destination = pages[button.dataset.target];
+        if (destination) window.location.href = destination;
       }));
-      renderTransactions("");
+      bind("searchInput", "keydown", event => {
+        if (event.key === "Enter" && document.body.dataset.page !== "activity") {
+          const query = event.currentTarget.value.trim();
+          window.location.href = "activity.html" + (query ? "?q=" + encodeURIComponent(query) : "");
+        }
+      });
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput && document.body.dataset.page === "activity") {
+        const query = new URLSearchParams(window.location.search).get("q") || "";
+        searchInput.value = query;
+      }
+      renderTransactions(searchInput ? searchInput.value : "");
       updateBalance();
     }());

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Northstar — Activity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="activity" data-title="Activity">
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 17.5 10 5l3 7 2-4 5 9.5H4Z"/><path d="M7 17.5h10"/></svg></span><span data-bank-name>northstar</span></div>
+      <p class="nav-label">MENU</p>
+      <nav class="nav-group">
+        <button class="nav-link" data-target="overview">Overview</button>
+        <button class="nav-link" data-target="accounts">My accounts</button>
+        <button class="nav-link" data-target="cards">Cards<span class="nav-pill">1</span></button>
+        <button class="nav-link active" data-target="transactions" aria-current="page">Transactions</button>
+        <button class="nav-link" data-target="spending">Insights</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Need a hand?</strong><p>Our support team is here whenever you need us.</p><button id="supportButton">Visit help center <span aria-hidden="true">→</span></button></div>
+        <div class="profile"><div class="avatar" aria-hidden="true">JD</div><div class="profile-info"><strong>Jordan Davis</strong><span>Personal account</span></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 17.5 10 5l3 7 2-4 5 9.5H4Z"/><path d="M7 17.5h10"/></svg></span><span data-bank-name>northstar</span></div>
+        <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>Activity</strong></div>
+        <div class="top-actions">
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="searchInput" type="search" placeholder="Search transactions" aria-label="Search transactions"></label>
+          <button class="icon-button" id="notificationButton" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg></button>
+        </div>
+      </header>
+      <div class="content">
+        <section class="page-heading">
+          <div><p class="eyebrow">Account activity</p><h1>Transactions</h1><p class="date-label">Review incoming and outgoing activity on your account.</p></div>
+          <a class="button-secondary" href="index.html">Back to overview</a>
+        </section>
+        <section class="activity-summary" aria-label="Activity summary">
+          <article class="card activity-stat"><span>Transactions shown</span><strong>6</strong></article>
+          <article class="card activity-stat"><span>Money in · sample</span><strong>$2,620.00</strong></article>
+          <article class="card activity-stat"><span>Money out · sample</span><strong>$1,695.87</strong></article>
+        </section>
+        <article class="card panel activity-list">
+          <div class="panel-heading">
+            <div><h2 class="panel-title">All activity</h2><p class="panel-subtitle">Sample transactions for your everyday checking account</p></div>
+            <div class="activity-controls">
+              <label class="eyebrow" for="transactionFilter">Show</label>
+              <select class="activity-filter" id="transactionFilter" aria-label="Filter transactions">
+                <option value="all">All activity</option>
+                <option value="incoming">Money in</option>
+                <option value="outgoing">Money out</option>
+              </select>
+            </div>
+          </div>
+          <p class="activity-period">Recent activity · December 2026</p>
+          <div class="transaction-list" id="transactionList" aria-live="polite"></div>
+        </article>
+        <p class="demo-note">Northstar is a fictional banking demo. Transactions shown are sample data and do not represent real financial activity.</p>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="nav-link" data-target="overview">Home</button>
+    <button class="nav-link" data-target="accounts">Accounts</button>
+    <button class="nav-link active" data-target="transactions" aria-current="page">Activity</button>
+    <button class="nav-link" data-target="cards">Cards</button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>

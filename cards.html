@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Northstar — Cards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cards" data-title="Cards">
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 17.5 10 5l3 7 2-4 5 9.5H4Z"/><path d="M7 17.5h10"/></svg></span><span data-bank-name>northstar</span></div>
+      <p class="nav-label">MENU</p>
+      <nav class="nav-group">
+        <button class="nav-link" data-target="overview">Overview</button>
+        <button class="nav-link" data-target="accounts">My accounts</button>
+        <button class="nav-link active" data-target="cards" aria-current="page">Cards<span class="nav-pill">1</span></button>
+        <button class="nav-link" data-target="transactions">Transactions</button>
+        <button class="nav-link" data-target="spending">Insights</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Need a hand?</strong><p>Our support team is here whenever you need us.</p><button id="supportButton">Visit help center <span aria-hidden="true">→</span></button></div>
+        <div class="profile"><div class="avatar" aria-hidden="true">JD</div><div class="profile-info"><strong>Jordan Davis</strong><span>Personal account</span></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 17.5 10 5l3 7 2-4 5 9.5H4Z"/><path d="M7 17.5h10"/></svg></span><span data-bank-name>northstar</span></div>
+        <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>Cards</strong></div>
+        <div class="top-actions">
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="searchInput" type="search" placeholder="Search transactions" aria-label="Search transactions"></label>
+          <button class="icon-button" id="notificationButton" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg></button>
+        </div>
+      </header>
+      <div class="content">
+        <section class="page-heading">
+          <div><p class="eyebrow">Payment methods</p><h1>Your cards</h1><p class="date-label">Manage your sample debit card and spending settings.</p></div>
+        </section>
+        <section class="account-grid" aria-label="Cards">
+          <article class="card panel card-panel">
+            <div class="panel-heading"><div><h2 class="panel-title">Everyday debit</h2><p class="panel-subtitle">Visa · linked to checking</p></div><span class="card-status" id="cardStatus">Active</span></div>
+            <div class="debit-card" id="managedCard"><div class="debit-head"><span data-bank-name>northstar</span><span class="chip" aria-label="Card chip"></span></div><div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp; 4829</div><div class="card-foot"><span>Card holder<strong>JORDAN DAVIS</strong></span><span>Expires<strong>09/28</strong></span><span class="card-brand">VISA</span></div></div>
+            <div class="card-controls"><button class="button-secondary" id="freezeCard" type="button">Freeze card</button><button class="button-secondary" id="cardAction" type="button">Card details</button></div>
+            <p class="demo-note">Card controls are a visual demo and do not affect a real card.</p>
+          </article>
+          <article class="card panel">
+            <div class="panel-heading"><div><h2 class="panel-title">Spending limit</h2><p class="panel-subtitle">Monthly card limit</p></div><span class="mini-icon" aria-hidden="true">↗</span></div>
+            <div class="account-balance">$3,200</div>
+            <p class="account-description">Your sample monthly spending limit.</p>
+            <div class="spending-bar" aria-hidden="true"><span style="width:54%;background:#477d5b"></span><span style="width:46%;background:#e8eee8"></span></div>
+            <div class="account-details"><div><span>Spent this month</span><strong>$1,728.40</strong></div><div><span>Remaining</span><strong>$1,471.60</strong></div></div>
+          </article>
+        </section>
+        <p class="demo-note">Northstar is a fictional banking demo. Card information shown is not connected to a real payment card.</p>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="nav-link" data-target="overview">Home</button>
+    <button class="nav-link" data-target="accounts">Accounts</button>
+    <button class="nav-link" data-target="transactions">Activity</button>
+    <button class="nav-link active" data-target="cards" aria-current="page">Cards</button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
