@@ -4,7 +4,7 @@ A responsive, static banking dashboard demo. All balances, cards, and transactio
 
 ## Pages
 
-- `index.html` — overview dashboard
+- `index.html` — overview dashboard with summary figures and short previews
 - `accounts.html` — checking and savings accounts
 - `activity.html` — searchable and filterable transaction list
 - `cards.html` — debit card preview and demo freeze control

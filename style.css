@@ -134,6 +134,11 @@
     .legend-dot.gray { background: #d8dfd9; }
     .transactions-panel { padding-bottom: 8px; }
     .text-link { border: 0; background: none; color: #38714f; font-size: 10px; font-weight: 650; padding: 5px; }
+    .overview-snapshot { padding-bottom: 15px; }
+    .snapshot-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 16px 0 10px; }
+    .snapshot-item { min-width: 0; padding: 11px 9px; border-radius: 8px; background: #f6f8f6; }
+    .snapshot-item span { color: #89948d; display: block; font-size: 8px; }
+    .snapshot-item strong { display: block; margin-top: 6px; color: #304337; font-size: 13px; letter-spacing: -.3px; white-space: nowrap; }
     .transaction-list { margin-top: 12px; }
     .transaction { min-height: 54px; display: grid; grid-template-columns: 35px minmax(0,1fr) auto; align-items: center; gap: 10px; border-top: 1px solid #f0f2f0; }
     .transaction:first-child { border-top: 0; }
@@ -175,6 +180,12 @@
     .card-brand { font-size:11px; font-weight:750; font-style:italic; letter-spacing:-.7px; }
     .card-limit { margin-top:13px; display:flex; justify-content:space-between; align-items:center; color:#87928b; font-size:9px; }
     .card-limit strong { color:#415349; font-size:10px; }
+    .overview-card-summary { display: flex; align-items: center; gap: 11px; margin-top: 19px; }
+    .overview-card-mark { width: 43px; height: 32px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 6px; color: white; background: linear-gradient(125deg,#183c30,#285b43); font-size: 8px; font-weight: 750; font-style: italic; }
+    .overview-card-details { min-width: 0; flex: 1; }
+    .overview-card-details strong, .overview-card-details span { display: block; }
+    .overview-card-details strong { color: #34443a; font-size: 10px; font-weight: 650; }
+    .overview-card-details span { margin-top: 5px; color: #929b96; font-size: 8px; }
     .demo-note { margin: 19px 0 0; color: #9aa39e; font-size: 9px; line-height: 1.5; }
     .mobile-nav { display:none; }
     .toast { position:fixed; right:24px; bottom:24px; z-index:20; background:#1b3d2e; color:white; padding:12px 16px; border-radius:9px; font-size:11px; box-shadow:0 8px 28px #14271d30; opacity:0; transform:translateY(8px); pointer-events:none; transition:.2s; }

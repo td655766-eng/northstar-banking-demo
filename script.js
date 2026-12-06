@@ -57,7 +57,7 @@
           transactionList.innerHTML = '<div class="empty-state">No transactions match your search.</div>';
           return;
         }
-        const visibleTransactions = document.body.dataset.page === "activity" ? shown : shown.slice(0, 6);
+        const visibleTransactions = document.body.dataset.page === "activity" ? shown : shown.slice(0, 3);
         transactionList.innerHTML = visibleTransactions.map(tx => {
           const amount = (tx.amount < 0 ? "−" : "+") + money(Math.abs(tx.amount));
           return '<div class="transaction"><span class="tx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">' + (iconPaths[tx.icon] || iconPaths.transfer) + '</svg></span><span class="tx-info"><strong>' + escapeHtml(tx.name) + '</strong><span>' + escapeHtml(tx.detail) + '</span></span><span class="tx-amount ' + (tx.amount > 0 ? "income" : "") + '">' + amount + '<span>' + (tx.amount > 0 ? "Received" : "Completed") + '</span></span></div>';
